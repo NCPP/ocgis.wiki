@@ -25,9 +25,15 @@ Name of the variable to subset.
 
 ## level
 
-Level or level range to pull from the data. In "none" is provided and the variable has multiple levels, all levels are returned.
+Level or level range to pull from the data. If "none" is provided and the variable has multiple levels, all levels are returned.
 
 > .../level/1/...  
 > .../level/1-2/...  
 > .../level/none/...  
 
+## time
+
+Time range to select (inclusive). If "none" is provided, all time points are selected. Note: a bar is used in the argument but it is not enumerated.
+
+> .../time/2012-10-01|2012-12/31/...  
+> .../time/none/...  
