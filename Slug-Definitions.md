@@ -1,6 +1,6 @@
-"Slugs" are keywords in a URL having a static location and a human readable form ([more explanation](http://en.wikipedia.org/wiki/Slug_(web_publishing))). In other words, for a unique URL structure the "slug" will always be in the same location and be bookended by "/". In an OpenClimateGIS URL, slugs are used in the following manner:
+"Slugs" are keywords in a URL having a static location and a human readable form ([more explanation](http://en.wikipedia.org/wiki/Slug_(web_publishing)). In other words, for a unique URL structure the "slug" will always be in the same location and be bookended by "/". In an OpenClimateGIS URL, slugs are used in the following manner:
 
-http://www.openclimategis.org/slug1/<slug1 argument>/slug2/<slug2 argument>
+http://www.openclimategis.org/slug1/\<slug1 argument>/slug2/\<slug2 argument>
 
 ## uid
 
