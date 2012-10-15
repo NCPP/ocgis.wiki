@@ -61,7 +61,7 @@ The spatial selection method used to subset dataset geometries.
 
 ## aggregate
 
-In the case of "true", union dataset geometries.
+In the case of "true", union dataset geometries. Data associated with geometries is weighted during aggregation according the area of a grid cell. Weights are normalized such that the maximum area of the set is one.
 
 > .../aggregate/true/...  
 > .../aggregate/false/...  
