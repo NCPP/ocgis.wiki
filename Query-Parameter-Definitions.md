@@ -36,7 +36,12 @@ Temporal aggregation to use during calculation. Data is split into groups on the
 
 ## calc_raw
 
-Depending on the setting of the "aggregate" URL slug, data 
+Depending on the setting of the "aggregate" URL slug, data may be aggregated to a single value for a geometry. The "raw" data - the data prior to aggregation - is stored and may be used during calculation. The default setting is "true".
+
+> ?calc_raw=true  
+> ?calc_raw=false  
+
+
 
 <str>|...
 day
