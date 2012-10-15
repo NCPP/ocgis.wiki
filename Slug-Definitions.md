@@ -1,8 +1,12 @@
-## Data
+"Slugs" are keywords in a URL having a static location and a human readable form ([more explanation](http://en.wikipedia.org/wiki/Slug_(web_publishing))). In other words, for a unique URL structure the "slug" will always be in the same location and be bookended by "/". In an OpenClimateGIS URL, slugs are used in the following manner:
 
-* uid :: An integer identifier for a dataset address stored in the OpenClimateGIS database. If set to "none", then the address provided in the "uri" query parameter is used (see below).
-    * .../uid/1/...
-    * .../uid/none/...
+http://www.openclimategis.org/slug1/<slug1 argument>/slug2/<slug2 argument>
+
+## uid
+
+An integer identifier for a dataset address stored in the OpenClimateGIS database. If set to "none", then the address provided in the "uri" query parameter is used (see below).
+* .../uid/1/...
+* .../uid/none/...
 
 ## Example Using UID (currently not supported)
 
