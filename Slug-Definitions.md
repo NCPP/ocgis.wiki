@@ -66,3 +66,12 @@ In the case of "true", union dataset geometries.
 > .../aggregate/true/...  
 > .../aggregate/false/...  
 
+## output
+
+The output format. Currently, the following formats are supported:
+
+    * meta :: OpenClimateGIS metafilee describing the operation to be performed. No data is touched during its generation.
+    * shpidx :: ESRI shapefile containing only target dataset geometries.
+    * shp :: ESRI shapefile containing geometries and extracted data.
+    * csv :: Comma Separated Value file.
+    * keyed :: Linked CSV files with a "shpidx".
