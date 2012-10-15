@@ -6,6 +6,8 @@ The standard data request URL form for spatial, temporal, and level subsetting i
 
 > .../**uid**/../**variable**/../**level**/../**time**/../**space**/../**operation**/../**aggregate**/../**output**/..
 
+Some slugs may optionally take multiple arguments. Arguments are separated by the bar "|" in all cases. Slugs that may be enumerated are noted as such.
+
 ## uid
 
 An integer identifier for a dataset address stored in the OpenClimateGIS database. If set to "none", then the address provided in the "uri" query parameter is used (see below).
