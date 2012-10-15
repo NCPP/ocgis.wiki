@@ -13,9 +13,9 @@ The calculations to perform on the extracted variables. In the case of a multiva
 
 The syntax for parameterizing a calculation request is a bit unintuitive, but is required to achieve well-form URLs across multiple browsers. Some common characteristics shared across calculation requests are:
 
-    * Calculations are selected using a key. The function must then be given a user-provided name using the tilda "~".
-    * Multiple calculations are separated using the bar "|". If multiple variables are requested, the operation is performed on the data subset for each variable.
-    * Functions that take arguments use the keyword syntax. Multiple arguments are separated using the exclamation point "!".
+* Calculations are selected using a key. The function must then be given a user-provided name using the tilda "~".
+* Multiple calculations are separated using the bar "|". If multiple variables are requested, the operation is performed on the data subset for each variable.
+* Functions that take arguments use the keyword syntax. Multiple arguments are separated using the exclamation point "!".
 
 Some examples function calls are below.
 
