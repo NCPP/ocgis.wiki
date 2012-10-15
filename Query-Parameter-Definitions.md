@@ -11,6 +11,18 @@ Absolute path to an OpenDAP dataset. A non-null value for the “uid” slug wil
 
 The calculations to perform on the extracted variables. In the case of a multivariate calculation, the variables used in the calculation must be part of the request.
 
+The syntax for parameterizing a calculation request is a bit unintuitive, but is required to achieve well-form URLs across multiple browsers. Some common characteristics shared across calculation requests are:
+
+    * Calculations are selected using a key. The function must then be given a user-provided name using the tilda "~".
+    * Multiple calculations are separated using the bar "|". If multiple variables are requested, the operation is performed on the data subset for each variable.
+    * Functions that take arguments use the keyword syntax. Multiple arguments are separated using the exclamation point "!".
+
+Some examples function calls are below.
+
+Simple function calls:
+> ?calc=min~my_min  
+> ?calc=min~my_min|max~my_max  
+
 
 
 grouping=day → Temporal aggregation to use during calculation.
