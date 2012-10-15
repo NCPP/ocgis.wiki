@@ -4,7 +4,7 @@
 
 The standard data request URL form for spatial, temporal, and level subsetting is:
 
-> .../**uid**/1/**variable**/tmp/**level**/none/**time**/2012-1-1|2061-12-31/**space**/39.96|-105.39|40.11|-105.12/**operation**/clip/**aggregate**/true/**output**/shp
+> .../**uid**/../**variable**/../**level**/../**time**/../**space**/../**operation**/../**aggregate**/../**output**/..
 
 ## uid
 
