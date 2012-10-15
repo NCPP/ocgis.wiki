@@ -23,9 +23,21 @@ Simple function calls:
 > ?calc=min~my_min  
 > ?calc=min~my_min|max~my_max  
 
+Function call with arguments:
+> ?calc=between~between_5_10!lower~5!upper~10  
+> ?calc=between~between_5_10!lower~5!upper~10|gte~gte_10!threshold~10  
 
+## calc_grouping
 
-grouping=day → Temporal aggregation to use during calculation.
+Temporal aggregation to use during calculation. Data is split into groups on the time dimension using the combination of provided grouping parameters. Currently, any combination of year, month, and day may be provided. If no grouping is provided, it will default to "day".
+
+> ?calc_grouping=month  
+> ?calc_grouping=month|year  
+
+## calc_raw
+
+Depending on the setting of the "aggregate" URL slug, data 
+
 <str>|...
 day
 month
