@@ -9,3 +9,7 @@ http://127.0.0.1:8000/snippet/uid/none/variable/{variable}?uri={uri}
 Get a shapefile stored on the remote server.
 
 http://127.0.0.1:8000/shp/co_watersheds
+
+Simple overlay retrieving the grid cells intersecting a geometry set.
+
+http://127.0.0.1:8000/uid/none/variable/{variable}/level/none/time/{time}/space/co_watersheds/operation/intersects/aggregate/false/output/shp?uri={uri}'
