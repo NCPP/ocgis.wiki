@@ -12,4 +12,4 @@ http://127.0.0.1:8000/shp/co_watersheds
 
 Simple overlay retrieving the grid cells intersecting a geometry set.
 
-http://127.0.0.1:8000/uid/none/variable/tas/level/none/time/2001-01-01|2001-01-02/space/co_watersheds/operation/intersects/aggregate/false/output/keyed?uri=/usr/local/climate_data/CanCM4/tas_day_CanCM4_decadal2000_r2i1p1_20010101-20101231.nc
+http://127.0.0.1:8000/uid/none/variable/tas/level/none/time/none/space/co_watersheds/operation/intersects/aggregate/false/output/keyed?uri=/usr/local/climate_data/CanCM4/tas_day_CanCM4_decadal2000_r2i1p1_20010101-20101231.nc
