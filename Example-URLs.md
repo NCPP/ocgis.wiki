@@ -17,3 +17,7 @@ http://127.0.0.1:8000/uid/none/variable/tas/level/none/time/none/space/co_waters
 Simple overlay this time clipping and aggregating data to selection geometry.
 
 http://127.0.0.1:8000/uid/none/variable/tas/level/none/time/none/space/co_watersheds/operation/clip/aggregate/true/output/keyed?uri=/usr/local/climate_data/CanCM4/tas_day_CanCM4_decadal2000_r2i1p1_20010101-20101231.nc
+
+Extracting same variable from two files.
+
+http://127.0.0.1:8000/uid/none/variable/tas/level/none/time/none/space/co_watersheds/operation/clip/aggregate/true/output/keyed?uri=/usr/local/climate_data/CanCM4/tas_day_CanCM4_decadal2000_r2i1p1_20010101-20101231.nc|/usr/local/climate_data/CanCM4/tas_day_CanCM4_decadal2010_r2i1p1_20110101-20201231.nc
