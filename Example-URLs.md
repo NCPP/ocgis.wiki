@@ -1,1 +1,7 @@
-Put in example URLs from presentation.
+Inspect a dataset ensuring data dimensions are interpretable. Also prints attribute data extracted from the dataset.
+
+http://127.0.0.1:8000/inspect/uid/none?uri={uri}
+
+Download a data snippet composed of the dataset's first temporal slice, first level (if applicable), and full spatial extent.
+
+http://127.0.0.1:8000/snippet/uid/none/variable/{variable}?uri={uri}
