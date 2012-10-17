@@ -5,3 +5,7 @@ http://127.0.0.1:8000/inspect/uid/none?uri={uri}
 Download a data snippet composed of the dataset's first temporal slice, first level (if applicable), and full spatial extent.
 
 http://127.0.0.1:8000/snippet/uid/none/variable/{variable}?uri={uri}
+
+Get a shapefile stored on the remote server.
+
+http://127.0.0.1:8000/shp/co_watersheds
