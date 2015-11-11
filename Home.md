@@ -15,6 +15,7 @@
 | DOC    | Additions / Updates to documentation |
 | TST    | Additions / Updates to tests         |
 | BLD    | Updates to the build process/scripts |
+| WIP    | Work in progress                     |
 | PERF   | Performance improvement              |
 | CLN    | Code cleanup                         |
 
