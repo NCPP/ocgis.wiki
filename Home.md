@@ -36,7 +36,8 @@ Following from https://github.com/UV-CDAT/uvcdat/blob/e464caeaf8f91265ef49eb472d
 ## Anaconda Builds
 
 - [ ] Pull request for IOOS channel
-- [ ] Build "next" for NESII/dev-ocgis
+- [ ] Build "next" for NESII/dev-ocgis from conda-recipes-esmf
+- [ ] Tag conda-recipes-esmf
 
 ## Artifacts
 
