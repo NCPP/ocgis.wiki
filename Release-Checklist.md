@@ -13,7 +13,8 @@
 ## Anaconda Builds
 
 - [ ] Pull request for IOOS channel
-- [ ] Build "next" for NESII/dev-ocgis from conda-recipes-esmf
+- [ ] Build/upload "next" for NESII/dev-ocgis from conda-recipes-esmf
+- [ ] Build/upload any dependencies not in IOOS channel
 - [ ] Tag conda-recipes-esmf
 
 ## Artifacts
