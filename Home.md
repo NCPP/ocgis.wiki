@@ -11,7 +11,7 @@
 | Prefix | Definition                           |
 |--------|--------------------------------------|
 | ENH    | Enhancement / New functionality      |
-| BUG    | Bug fix                              |
+| FIX    | Bug fix                              |
 | DOC    | Additions / Updates to documentation |
 | TST    | Additions / Updates to tests         |
 | BLD    | Updates to the build process/scripts |
