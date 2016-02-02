@@ -7,6 +7,7 @@
 - [ ] Update README.rd on "master"
 - [ ] Update version on "next"
 - [ ] Run exhaustive tests on "master"
+- [ ] Update DockerFile
 - [ ] Build documentation
 - [ ] Tag master
 - [ ] Push to remote
