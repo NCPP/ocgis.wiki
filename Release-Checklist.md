@@ -21,7 +21,7 @@
 ## Artifacts
 
 - [ ] Draft release mail
-- [ ] Update version requirements.
+- [ ] Update version requirements in "install.rst"
 - [ ] Update download link
 - [ ] Upload documentation
 - [ ] Send release mail
