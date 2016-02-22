@@ -7,6 +7,7 @@
 - [ ] Update README.rd on "master"
 - [ ] Update version on "next"
 - [ ] Run exhaustive tests on "master"
+- [ ] Upload test output to CoG
 - [ ] Update Dockerfile
 - [ ] Tag master
 - [ ] Push to remote
