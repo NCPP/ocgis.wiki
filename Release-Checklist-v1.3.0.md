@@ -14,7 +14,7 @@
 ## Documentation
 
 - [ ] Check ReadTheDocs builds
-- [ ] Update version requirements in "install.rst"
+- [x] Update version requirements in "install.rst"
 - [ ] Update download link in "install.rst"
 
 ## Anaconda Builds
