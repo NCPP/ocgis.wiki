@@ -17,6 +17,8 @@
 - [ ] Check ReadTheDocs builds
 - [ ] Update version requirements in "install.rst"
 - [ ] Update download link in "install.rst"
+- [ ] Update badges on master
+- [ ] Update badges on next
 
 ## Anaconda Builds
 
