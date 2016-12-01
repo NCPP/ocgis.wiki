@@ -5,3 +5,4 @@
 * Default unique identifier for no geometry changed from `1` to `None`.
 * `Inspect` object removed. Use `inspect` method on request dataset.
 * Metadata files no longer written by default. These can be enabled by setting `add_auxiliary_files` to `True`.
+* Default coordinate system changed to spherical.
