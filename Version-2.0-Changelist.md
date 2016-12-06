@@ -7,3 +7,4 @@
 * Metadata files no longer written by default. These can be enabled by setting `add_auxiliary_files` to `True`.
 * Default coordinate system changed to spherical.
 * Header names in tabular output formats are no longer capitalized. The `headers` rename map may be used to modify to the output tabular format structure.
+* `headers` argument to change to dictionary mapping.
