@@ -9,3 +9,4 @@
 * Header names in tabular output formats are no longer capitalized. The `headers` rename map may be used to modify to the output tabular format structure.
 * `headers` argument to change to dictionary mapping.
 * Unique identifier removed as default property of all variable objects. Results in unique geometry identifiers (not user selection geometry) being unique within a subset.
+* Calculation keys and aliases removed tabular outputs.
