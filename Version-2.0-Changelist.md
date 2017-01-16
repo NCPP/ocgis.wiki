@@ -10,3 +10,4 @@
 * Unique identifier removed as default property of all variable objects. Results in unique geometry identifiers (not user selection geometry) being unique within a subset.
 * Calculation keys and aliases removed tabular outputs.
 * Data masking no longer checked during a subset operation. This removes the check for all data is masked.
+* Logs now output in "logs" directory inside output directory.
