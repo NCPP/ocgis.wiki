@@ -12,3 +12,4 @@
 * Data masking no longer checked during a subset operation. This removes the check for all data is masked.
 * Logs now output in "logs" directory inside output directory.
 * Masked values in tabular formats are now set to None to avoid masked ambiguity.
+* Removed `RequestDataset` inspect as dictionary.
