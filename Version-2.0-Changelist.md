@@ -14,3 +14,4 @@
 * Masked values in tabular formats are now set to None to avoid masked ambiguity.
 * Removed `RequestDataset` inspect as dictionary.
 * Removed UGRID conversion. Use `ugrid-tools` to convert to ESMF Unstructured.
+* Search radius multiplier is now set to None by default.
