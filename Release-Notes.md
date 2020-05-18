@@ -249,3 +249,40 @@
 * If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. (https://github.com/NCPP/ocgis/issues/215)
 * NARCCAP 2-d coordinate variables not subsetted and properly written to netCDF output. (https://github.com/NCPP/ocgis/issues/143)
 * Masked values are included in sample size calculations.(https://github.com/NCPP/ocgis/issues/142)
+
+# [Version 0.07.1b](https://github.com/NCPP/ocgis/releases/tag/v0.07.1b)
+
+* Added a new calculation grouping that summarizes over the entire subsetted time range: http://ncpp.github.io/ocgis/api.html#calc-grouping.
+* Modified the setup routine so that it now understands the "--prefix" argument allowing installation to a custom location.
+* Added a new option to interpolate spatial bounds if they are not present in the source dataset.
+* Joshua Sims (University of Michigan-Ann Arbor, GLISAclimate) contributed a script using OpenClimateGIS in an MPI environment.
+* Added a NEW DEPENDENCY: Fiona (https://pypi.python.org/pypi/Fiona) for conversion to OGR data formats (i.e. ESRI Shapefile). Fiona may be installed via “pip” or “easy_install”.
+* Added a new output format GeoJSON using Fiona (http://ncpp.github.io/ocgis/api.html#output-format).
+* Introduced a modified NumPy interface accommodating 5-dimensional data representations (i.e. ensembles) and simplified inheritance structure for introducing additional source datasets (http://ncpp.github.io/ocgis/api.html#data-collections).
+* Made improvements to projection handling for spatially referenced netCDF files to accommodate Fiona coordinate system representations.
+* Changed “CALC_NAME” to “CALC_KEY” in all tabular output formats.
+* The variable alias (i.e. alias keyword argument to RequestDataset) is now appended to the end of all calculation names. This was done to allow computations to be applied to multiple request datasets without the need to generate unique calculation names.
+* Sample size is no longer calculated by default. It may be enabled via the "calc_sample_size" argument to OcgOperations.
+* Changed how points are used as a selection geometry. A new OcgOperations argument "search_radius_mult" (http://ncpp.github.io/ocgis/api.html#search-radius-mult) is used to buffer the point prior to selecting data. In past releases, the nearest data point was chosen.
+
+## Known Issues Fixed in this Release
+
+* Outdated documentation for ShpCabinet. (Documentation updated).
+* Resolution and extent properties of NcGridMatrixDimension fails. (NcGridMatrixDimension removed as of this release).
+* Inspect output should report calendar as 'None' if it is not set. Calendar was being reported as 'standard' which masked the true state of the file metadata.  (https://github.com/NCPP/ocgis/issues/224).
+* Default calendar should be 'standard'. An exception occurs if the attribute is not available in file metadata.  (https://github.com/NCPP/ocgis/issues/223).
+
+## Known Issues
+
+* None
+
+## Known Issues Carried Over
+
+* Missing documentation for ShpProcess. (https://github.com/NCPP/ocgis/issues/248)
+* Queue exception is being masked by the logging engine in an MPI environment with a single thread. (https://github.com/NCPP/ocgis/issues/227)
+* If "point" spatial abstraction is selected and spatial bounds on the input dataset are available, polygons will still be used for subsetting. (https://github.com/NCPP/ocgis/issues/214)
+* Overloaded values from RequestDataset are not being reflected in inspect output. (https://github.com/NCPP/ocgis/issues/230)
+* If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. (https://github.com/NCPP/ocgis/issues/215)
+* Output directory is not removed if a process fails during write. (https://github.com/NCPP/ocgis/issues/177)
+* NARCCAP 2-d coordinate variables not subsetted and properly written to netCDF output. (https://github.com/NCPP/ocgis/issues/143)
+* Masked values are included in sample size calculations.(https://github.com/NCPP/ocgis/issues/142)
