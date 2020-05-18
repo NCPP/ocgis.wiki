@@ -81,3 +81,32 @@
 * If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
 * NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
 * Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
+
+# [Version 1.3.0](https://github.com/NCPP/ocgis/releases/tag/v1.3.0)
+
+* Updated regridding operations to use ESMPy v7.0.0. ESMPy is the Python interface to the Earth System Modeling Framework (ESMF) regridding. To learn more about ESMPy please visit: http://www.earthsystemmodeling.org/esmf_releases/non_public/ESMF_7_0_0/esmpy_doc/html/intro.html. ESMPy v6.3.0rp1 is no longer supported in OpenClimateGIS.
+* Added Mac OSX-64 and Windows-64 Python packages to the Integrated Ocean Observing System (IOOS) Anaconda channel. An “Anaconda channel” is a collection of Anaconda packages managed by an organization. The IOOS organization provides a robust continuous integration system for building cross-platform scientific softwares. Installation documentation for new IOOS Anaconda packages is located at: http://ocgis.readthedocs.org/en/latest/install.html#anaconda-package.
+* Migrated documentation to ReadTheDocs: http://ocgis.readthedocs.org/en/latest/. ReadTheDocs is a widely used Python documentation build system. It creates professional and version-specific documentation. 
+* Added support for an additional unit conversion backend called “cf_units”: https://github.com/SciTools/cf_units. “cf_units” supports Mac OSX and Python 3.x versions out of the box and has an active development and user community. 
+* Added a new regrid option called “split” which supports bulk regridding operations along undistributed dimensions (i.e. time). The default option of one regrid operation per time coordinate remains the default. This option was added to allow users to customize the trade-offs between memory usage and performance. See: http://ocgis.readthedocs.org/en/latest/functions.html#ocgis.regrid.base.iter_esmf_fields.
+* Removed regridding constraints on source and destination spatial extents by taking advantage of ESMPy’s unmapped points management. This now allows partially overlapping spatial extents to be used in OpenClimateGIS regridding operations.
+* Added a new operations argument called “output_format_options”, which allows format-specific customizations for netCDF outputs. This includes converting unlimited dimensions to fixed size, enabling variable-level compression, and control of the output netCDF data model. See: http://ocgis.readthedocs.org/en/v1.3.0/api.html#output-format-options.
+* Updated ICCLIM, a Python library for the calculation of European Climate Indices, to use version 4.1.1. User-defined indices in ICCLIM are not supported.
+* Modified netCDF variable scanning when retrieving coordinate system information. Previously, data variables were required to have a “grid_mapping” attribute. Now, if a “grid_mapping_name” attribute is found on a scanned netCDF variable it is used as the dataset’s coordinate system.
+
+## Known Issues Fixed in this Release
+
+* Queue exception is being masked by the logging engine in an MPI environment with a single thread. (https://github.com/NCPP/ocgis/issues/227) The issue could not be reproduced in the current version.
+
+## Known Issues
+
+* NetCDF variable attributes “valid_range” and “actual_range” should be removed on value changes as the ranges no longer represent the variable’s distribution (https://github.com/NCPP/ocgis/issues/418).
+* Certain string unit representations are case-sensitive (i.e. hPa - hectopascals). Unit string representations should not have their case altered (https://github.com/NCPP/ocgis/issues/417).
+* “Conda-forge” (https://github.com/conda-forge) build tests are failing due to changes in the location of “GDAL_DATA” files (https://github.com/NCPP/ocgis/issues/415).
+
+## Known Issues Carried Over
+
+* Queue exception is being masked by the logging engine in an MPI environment with a single thread. (https://github.com/NCPP/ocgis/issues/227)
+* If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
+* NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
+* Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
