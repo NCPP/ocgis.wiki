@@ -164,3 +164,26 @@
 * If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
 * NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
 * Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
+
+# [Version 1.0.1](https://github.com/NCPP/ocgis/releases/tag/v1.0.1)
+
+* Fixed interpolation issue over poles (https://github.com/NCPP/ocgis/issues/335). Latitude and longitude index locations were incorrect on ESMPy Grid objects triggering pole extrapolation by ESMF. The index locations are now set correctly.
+
+## Known Issues Fixed in this Release
+
+* Same source and destination grids do not reproduce values within tolerance. This issue is occurring at the ESMPy level (https://github.com/NCPP/ocgis/issues/330). The issue was not occurring at the ESMPy-level but rather related to an indexing issue that was fixed inside the ESMPy grid creation. The issue was moved to: https://github.com/NCPP/ocgis/issues/335.
+
+## Known Issues
+
+* None
+
+## Known Issues Carried Over
+
+* Multipoint geometry unions produce unexpected behavior in ESRI Shapefile and NetCDF outputs. The buffering of multipoint geometries for subsetting is not happening appropriately. The individual points should be buffered before the union. (https://github.com/NCPP/ocgis/issues/303)
+* Import errors during setup should pass along the original error message. This is important for import errors related to linked libraries where the error message will help with debugging. (https://github.com/NCPP/ocgis/issues/295)
+* Missing documentation for ShpProcess. The ShpProcess object prepares ESRI Shapefiles for use in subsetting by adding a unique identifier and checking for valid geometries. (https://github.com/NCPP/ocgis/issues/248)
+* Queue exception is being masked by the logging engine in an MPI environment with a single thread. (https://github.com/NCPP/ocgis/issues/227)
+* Overloaded values from RequestDataset are not being reflected in inspect output. Inspect output prints file metadata in addition to computed information such as spatiotemporal extent and resolution. (https://github.com/NCPP/ocgis/issues/230)
+* If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
+* NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
+* Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
