@@ -21,6 +21,10 @@
 
 * Testing revealed MPI code hangs with some MPI calls through “mpi4py” when using Python 3.5. It is recommended for users to use Python 2.7 or Python 3.6 for parallel operations.
 
+## Known Issues Carried Over
+
+* None
+
 # [Version 2.0.0](https://github.com/NCPP/ocgis/releases/tag/v2.0.0)
 
 * A change log detailing code changes in `v2.x` that may affect users migrating from `v1.3.x` may be found here: http://ocgis.readthedocs.io/en/v-2.0/changelog.html#version-2-x-backwards-compatibility.
@@ -181,6 +185,34 @@
 
 * Multipoint geometry unions produce unexpected behavior in ESRI Shapefile and NetCDF outputs. The buffering of multipoint geometries for subsetting is not happening appropriately. The individual points should be buffered before the union. (https://github.com/NCPP/ocgis/issues/303)
 * Import errors during setup should pass along the original error message. This is important for import errors related to linked libraries where the error message will help with debugging. (https://github.com/NCPP/ocgis/issues/295)
+* Missing documentation for ShpProcess. The ShpProcess object prepares ESRI Shapefiles for use in subsetting by adding a unique identifier and checking for valid geometries. (https://github.com/NCPP/ocgis/issues/248)
+* Queue exception is being masked by the logging engine in an MPI environment with a single thread. (https://github.com/NCPP/ocgis/issues/227)
+* Overloaded values from RequestDataset are not being reflected in inspect output. Inspect output prints file metadata in addition to computed information such as spatiotemporal extent and resolution. (https://github.com/NCPP/ocgis/issues/230)
+* If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
+* NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
+* Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
+
+# [Version 1.0.0](https://github.com/NCPP/ocgis/releases/tag/v1.0.0)
+
+* Added bilinear and first order conservative regridding support for spherical coordinate systems using ESMPy (https://www.earthsystemcog.org/projects/esmpy/). An overview of regridding in OpenClimateGIS may be found here: http://ncpp.github.io/ocgis/regrid.html. Regridding options are available on OcgOperations (http://ncpp.github.io/ocgis/api.html#regrid-destination) and RequestDataset (http://ncpp.github.io/ocgis/api.html#dataset). Regridding of multiple input files to a common grid is important for intercomparison projects, visualization, and other analysis activities. 
+* Added a [helper function](http://ncpp.github.io/ocgis/utility.html#ocgis.util.helpers.get_sorted_uris_by_time_dimension) to sort a list of file locations by their time dimension. Multi-file concatenation in netCDF4-python does not sort input files by time extents. This function may be used if the temporal ordering of the files is not known a priori and data in multiple files is needed to be accessed as a single, virtual file.
+* Added standard and long names by default to all calculations in the codebase. Arbitrary metadata attributes or overloading of the default standard/long names may accomplished via a [new ‘meta_attrs’ key](http://ncpp.github.io/ocgis/computation.html#using-computations) in the calculation parameter dictionary. This continues OpenClimateGIS’s support for NetCDF Climate and Forecast Convention. 
+* Added [moving window summary statistics](http://ncpp.github.io/ocgis/computation.html#ocgis.calc.library.statistics.MovingWindow) to the calculation library. These include the commonly used mean, median, minimum, maximum, variance, and standard deviation metrics.
+* Added a [temporal sum function](http://ncpp.github.io/ocgis/computation.html#ocgis.calc.library.math.Sum) to calculation library. Summation is another  common metric used for temporal aggregations (e.g. daily data summing to monthly data). 
+* Modified the internal spatial operations to now rely on SpatialDimension objects for simplifying the manipulation (i.e. wrapping, coordinate system transformations) of the spatial objects in the subset workflow.
+
+## Known Issues Fixed in this Release
+
+* None
+
+## Known Issues
+
+* Same source and destination grids do not reproduce values within tolerance. This issue is occurring at the ESMPy level. (https://github.com/NCPP/ocgis/issues/330)
+* Multipoint geometry unions produce unexpected behavior in ESRI Shapefile and NetCDF outputs. The buffering of multipoint geometries for subsetting is not happening appropriately. The individual points should be buffered before the union. (https://github.com/NCPP/ocgis/issues/303)
+* Import errors during setup should pass along the original error message. This is important for import errors related to linked libraries where the error message will help with debugging. (https://github.com/NCPP/ocgis/issues/295)
+
+## Known Issues Carried Over
+
 * Missing documentation for ShpProcess. The ShpProcess object prepares ESRI Shapefiles for use in subsetting by adding a unique identifier and checking for valid geometries. (https://github.com/NCPP/ocgis/issues/248)
 * Queue exception is being masked by the logging engine in an MPI environment with a single thread. (https://github.com/NCPP/ocgis/issues/227)
 * Overloaded values from RequestDataset are not being reflected in inspect output. Inspect output prints file metadata in addition to computed information such as spatiotemporal extent and resolution. (https://github.com/NCPP/ocgis/issues/230)
