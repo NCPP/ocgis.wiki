@@ -49,3 +49,18 @@
 ## Known Issues Carried Over
 
 * Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
+
+# [Version 1.3.2](https://github.com/NCPP/ocgis/releases/tag/v1.3.2)
+
+* Added option to spatially reorder spherical coordinates following a wrap operation. This ensures data is ascendingly ordered from -180 to 180 degrees longitude: http://ocgis.readthedocs.io/en/latest/api.html#spatial-reorder.
+* Added option to control spatial wrapping for spherical coordinate systems. In previous versions, grid wrapping was controlled internally by OpenClimateGIS. A new option to operations, allows users to control spatial wrapping for gridded datasets with spherical coordinate systems: http://ocgis.readthedocs.io/en/latest/api.html#spatial-wrapping.
+
+## Known Issues Fixed in this Release
+
+* Queue exception is being masked by the logging engine in an MPI environment with a single thread (https://github.com/NCPP/ocgis/issues/227). Exception could not be reproduced.
+* If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly (https://github.com/NCPP/ocgis/issues/215). Issue fixed with newer dependency versions.
+
+## Known Issues Carried Over
+
+* Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
+    NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
