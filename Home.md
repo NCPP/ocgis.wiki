@@ -1,1 +1,1 @@
-Welcom to the Wiki.
+Welcome to the Wiki.
