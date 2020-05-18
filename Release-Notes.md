@@ -20,3 +20,32 @@
 ## Known Issues
 
 * Testing revealed MPI code hangs with some MPI calls through “mpi4py” when using Python 3.5. It is recommended for users to use Python 2.7 or Python 3.6 for parallel operations.
+
+# [Version 2.0.0](https://github.com/NCPP/ocgis/releases/tag/v2.0.0)
+
+* A change log detailing code changes in `v2.x` that may affect users migrating from `v1.3.x` may be found here: http://ocgis.readthedocs.io/en/v-2.0/changelog.html#version-2-x-backwards-compatibility.
+* Added support for MPI parallelization in operations. Primary OpenClimateGIS operations such as subsetting and calculations are now fully parallel resulting in significant performance improvement for large data manipulations. The optional dependency “mpi4py” is required to run OpenClimateGIS in parallel. An overview of OpenClimateGIS parallelism may be found here: http://ocgis.readthedocs.io/en/v-2.0/parallel.html.
+* Relaxed prior dimension constraint on operations where data variables were required to have a time dimension for spatial subsetting. Arbitrary dimension ordering and counts are now fully supported.
+* Improved variable spatial subsetting and slicing by “cascading” slices across all variables with shared dimensions. All variables in a dataset sharing a spatial dimension with the coordinate variables are now sliced and no longer selectively removed from output datasets. Masks also cascade similarly to slicing.
+* Added support for Python 3 (tested on versions 3.5 and 3.6) while maintaining backward compatibility with Python 2.7.
+* Improved coordinate system transformation performance by changing the underlying transformation utility from “gdal” to “pyproj”. “pyproj” is a new dependency.
+* Optimized subsetting to lower memory overhead and improve serial performance. In addition to parallelization performance boosts, the grid subsetting algorithm was refactored to take better advantage of hint masks and generators. Significantly less memory is required for subsetting operations by creating geometries on-demand.
+* Added option for optimized bounding box subsets. This new argument to operations bypasses geometry creation during subsetting in favor of logical comparisons with bounding box extents. This feature is useful for rectilinear bounding box subsets against regular, structured grids. A description of the new argument may be found here: http://ocgis.readthedocs.io/en/v-2.0/operations.html#optimized-bbox-subset.
+* Added option to subset with line geometries. With this addition, OpenClimateGIS now supports all simple geometry types (point, polygon, line) for subsetting.
+* Improved handling of subset spatial masks through the use of an independent masking variable. Spatial masking following an arbitrary geometry subset was indistinguishable from data masks existing prior to a subset. To address this, OpenClimateGIS now appends a subset spatial mask variable to netCDF subsets to persist (and potentially reuse) the spatial mask: http://ocgis.readthedocs.io/en/v-2.0/appendix.html#spatial-masking.
+* Added option to spatially reorder spherical coordinates following a wrap operation. This ensures data is ascendingly ordered from -180 to 180 degrees longitude: http://ocgis.readthedocs.io/en/v-2.0/operations.html#spatial-reorder.
+* Added option to wrap (-180 to 180 longitude) or unwrap (0 to 360 longitude) for spherical coordinate systems. A new option to operations allows users to control spatial wrapping for gridded datasets: http://ocgis.readthedocs.io/en/v-2.0/operations.html#spatial-wrapping.
+* Allowed arbitrary ordering of geometry selection identifiers.
+
+## Known Issues Fixed in this Release
+
+* NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF (https://github.com/NCPP/ocgis/issues/143). Shared dimensions are now subset.
+
+## Known Issues
+
+* ESMPy and ICCLIM do not support Python 3. ESMPy supports Python 3 if installed from source. Guidance on Python versions and OpenClimateGIS may be found here: http://ocgis.readthedocs.io/en/v-2.0/install.html#supported-python-versions.
+* Testing revealed undefined behavior with some MPI calls through “mpi4py” when using Python 3.5. It is recommended for users to use Python 2.7 or Python 3.6 for parallel operations.
+
+## Known Issues Carried Over
+
+* Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
