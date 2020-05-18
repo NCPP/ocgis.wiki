@@ -110,3 +110,28 @@
 * If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
 * NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
 * Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
+
+# [Version 1.2.1](https://github.com/NCPP/ocgis/releases/tag/v1.2.1)
+
+* Created an Anaconda package including all optional dependencies. Currently, only Linux-64 packages are available. OSX-64 builds are in development and will be posted as soon as they are ready. One of the optional dependencies, ESMPy (a Python interface to ESMF regridding) must be installed separately because of an issue with the Anaconda package solver. http://ocgis.readthedocs.org/en/v1.2.1/install.html#anaconda-installation
+* Fixed an issue with the GDAL library not finding datum files for PROJ.4 coordinate systems. Previously, some users needed to set an environment variable (GDAL_DATA) pointing to the proper directory. Now, the software automatically sets the variable if data files are missing at runtime and issues a warning if the software automatically configures the directory location.
+* Added an optional key to the calculation definition dictionary allowing users to add global (i.e. dataset) attributes to output netCDF files. http://ocgis.readthedocs.org/en/v1.2.1/computation.html#using-computations
+* Added the ability to use shapefiles without the unique identifier -- “UGID” -- attribute. If the input shapefile contains a unique identifier, it may be used with the new option "geom_uid". If no unique identifier is selected, one will be created. The “select_ugid” option was also renamed to "geom_select_uid". The old "select_ugid" parameter name will still work. http://ocgis.readthedocs.org/en/v1.2.1/api.html#id4
+* Added "geom_select_sql_where" to operations. This allows a string representing the "WHERE" clause of a SQL statement to be used for selecting geometries from source files based on attribute constraints. This streamlines geospatial file access. http://ocgis.readthedocs.org/en/v1.2.1/api.html#geom-select-sql-where
+* Added a new parameter to operations called "time_subset_func" for passing arbitrary Python predicate functions to the time subsetter. This allows custom time period filtering. http://ocgis.readthedocs.org/en/v1.2.1/api.html#time-subset-func
+
+## Known Issues Fixed in this Release
+
+* Resolved the issue of multipoint geometry unions producing unexpected behavior in ESRI Shapefile and NetCDF outputs. The buffering of multipoint geometries for subsetting is not happening appropriately. The individual points should be buffered before the union (https://github.com/NCPP/ocgis/issues/303). This issue could not be reproduced in the current version.
+* Fixed the issue with overloaded values from RequestDataset are not being reflected in inspect output. Inspect output prints file metadata in addition to computed information such as spatiotemporal extent and resolution (https://github.com/NCPP/ocgis/issues/230). Inspection was refactored to allow a common implementation across drivers. Inspection output for field dimensions is now a method on the dimension itself with special cases for time and space.
+
+## Known Issues
+
+* None
+
+## Known Issues Carried Over
+
+* Queue exception is being masked by the logging engine in an MPI environment with a single thread. (https://github.com/NCPP/ocgis/issues/227)
+* If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
+* NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
+* Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
