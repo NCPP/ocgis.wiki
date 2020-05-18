@@ -64,3 +64,20 @@
 
 * Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
     NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
+
+# [Version 1.3.1](https://github.com/NCPP/ocgis/releases/tag/v1.3.1)
+
+* Added ICCLIM code example for calculating a percentile-based indice (https://github.com/NCPP/ocgis/issues/414).
+
+## Know Issues Fixed in this Release
+
+* NetCDF variable attributes “valid_range” and “actual_range” should be removed on value changes as the ranges no longer represent the variable’s distribution (https://github.com/NCPP/ocgis/issues/418). Attributes are removed on value changes (i.e. conforming units).
+* Certain string unit representations are case-sensitive (i.e. hPa - hectopascals). Unit string representations should not have their case altered (https://github.com/NCPP/ocgis/issues/417). Unit strings are not altered by OpenClimateGIS.
+* “Conda-forge” (https://github.com/conda-forge) build tests are failing due to changes in the location of “GDAL_DATA” files (https://github.com/NCPP/ocgis/issues/415). Modified search path for GDAL_DATA in Windows environments.
+ 
+ ## Known Issues Carried Over
+
+ * Queue exception is being masked by the logging engine in an MPI environment with a single thread. (https://github.com/NCPP/ocgis/issues/227)
+* If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
+* NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
+* Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
