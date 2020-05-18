@@ -219,3 +219,33 @@
 * If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
 * NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
 * Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
+
+# [Version 0.08b](https://github.com/NCPP/ocgis/releases/tag/v0.08b)
+
+* Added support for scientific unit transformations using “cfunits-python” (https://code.google.com/p/cfunits-python/). This means that output datasets can now be on different units from the source datasets. This package is optional. If the package is installed, options to conform units are available at the request or operations level (http://ncpp.github.io/ocgis/api.html#conform-units-to).
+* Improved the performance of complicated spatial operations by using the Python package “rtree” (http://toblerity.org/rtree/) to construct a runtime spatial index. Installation of this new package is optional.
+* Added seasonal aggregations as an additional temporal grouping method for calculations (http://ncpp.github.io/ocgis/api.html#calc-grouping).
+* Multiple variables may now be requested from a single target (i.e. OPeNDAP URL) without constructing multiple request objects (http://ncpp.github.io/ocgis/api.html#dataset).
+* OpenClimateGIS will now discover subsettable variables within a file or suite of files and automatically configure the data request if no variable is specified by the user (http://ncpp.github.io/ocgis/api.html#dataset).
+* Added a small change to the geometry selection from an ESRI Shapefile. Users may now use a file path to an input Shapefile in addition to the key selection method used previously.
+* For NetCDF output, a string representation of OpenClimateGIS operations is now appended to the global history attribute on output files.
+* Added an option to spatially select the nearest data point from a point selection geometry (http://ncpp.github.io/ocgis/api.html#select-nearest).
+* In previous releases, time subsetting could only be configured at the request dataset level. Time subsetting arguments (i.e. time range and time region) have also been made available at the operations level. This enables users to specify a time subset across multiple request datasets with one argument (http://ncpp.github.io/ocgis/api.html#time-range).
+
+## Known Issues Fixed in this Release
+
+* Output directory is not removed if a process fails during write. (https://github.com/NCPP/ocgis/issues/177). This directory is now removed.
+* If "point" spatial abstraction is selected and spatial bounds on the input dataset are available, polygons will still be used for subsetting. (https://github.com/NCPP/ocgis/issues/214). Spatial abstraction is now respected throughout the operations chain.
+
+## Known Issues
+
+* None
+
+## Known Issues Carried Over
+
+* Missing documentation for ShpProcess. (https://github.com/NCPP/ocgis/issues/248)
+* Queue exception is being masked by the logging engine in an MPI environment with a single thread. (https://github.com/NCPP/ocgis/issues/227)
+* Overloaded values from RequestDataset are not being reflected in inspect output. (https://github.com/NCPP/ocgis/issues/230)
+* If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. (https://github.com/NCPP/ocgis/issues/215)
+* NARCCAP 2-d coordinate variables not subsetted and properly written to netCDF output. (https://github.com/NCPP/ocgis/issues/143)
+* Masked values are included in sample size calculations.(https://github.com/NCPP/ocgis/issues/142)
