@@ -286,3 +286,34 @@
 * Output directory is not removed if a process fails during write. (https://github.com/NCPP/ocgis/issues/177)
 * NARCCAP 2-d coordinate variables not subsetted and properly written to netCDF output. (https://github.com/NCPP/ocgis/issues/143)
 * Masked values are included in sample size calculations.(https://github.com/NCPP/ocgis/issues/142)
+
+# [Version 0.06b](https://github.com/NCPP/ocgis/releases/tag/v0.06b)
+
+* Added SQL access to ESRI Shapefile selection for lower read delays on large shapefiles. This utilizes the SQL query capability of OGR negating the need to loop over the entire shapefile contents.
+* Added a ShpProcess object to assist in shapefile conversion (requires Fiona). Shapefiles now require a unique, integer UGID field. The UGID requirement was added for consistency within the software, to avoid miscellaneous configuration,  and ease attribute joining to original shapefiles.
+* Included header dump of netCDF file attributes in disk outputs (*_source_metdata.txt). This is functionally equivalent to the output provided by “ncdump -h <target>”.
+* Added the following attributes to *_did.csv: standard name, long name, units.
+* Added "headers" parameters to OcgOperations to allow selection of file headers. This allows a user to limit the columns in an ASCII output.
+* Added "time_region" to RequestDataset to subset by arbitrary month/year combinations in addition to the “time_range” parameter providing lower and upper subset bounds.
+
+## Known Issues Fixed in this Release
+
+* None
+
+## Known Issues
+
+* None
+
+## Known Issues Carried Over
+
+* Missing documentation for ShpProcess. (https://github.com/NCPP/ocgis/issues/248)
+* Outdated documentation for ShpCabinet.
+* Resolution and extent properties of NcGridMatrixDimension fails.
+* Queue exception is being masked by the logging engine in an MPI environment with a single thread. This issue was identified in v0.07.1b and may be an issue in v0.06b.(https://github.com/NCPP/ocgis/issues/227)
+* Inspect output should report calendar as 'None' if it is not set. Calendar was being reported as 'standard' which masked the true state of the file metadata.  (https://github.com/NCPP/ocgis/issues/224).
+* Default calendar should be 'standard'. An exception occurs if the attribute is not available in file metadata. (https://github.com/NCPP/ocgis/issues/223).
+* Overloaded values from RequestDataset are not being reflected in inspect output. (https://github.com/NCPP/ocgis/issues/230)
+* If data input types are different  between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. (https://github.com/NCPP/ocgis/issues/215)
+* Output directory is not removed if a process fails during write. (https://github.com/NCPP/ocgis/issues/177)
+* NARCCAP 2-d coordinate variables not subsetted and properly written to netCDF output. (https://github.com/NCPP/ocgis/issues/143)
+* Masked values are included in sample size calculations.(https://github.com/NCPP/ocgis/issues/142)
