@@ -135,3 +135,32 @@
 * If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
 * NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
 * Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
+
+# [Version 1.1.0](https://github.com/NCPP/ocgis/releases/tag/v1.1.0)
+
+* Added support for [European Climate Assessment and Dataset](http://eca.knmi.nl/documents/atbd.pdf) indices and indicators using the [ICCLIM (Index Calculation CLIMate)](http://icclim.readthedocs.org/en/latest/) Python library. ICCLIM calculations fully integrate with other OpenClimateGIS operations (i.e. subsetting, format conversion). ICCLIM is used by OpenClimateGIS’s European partners for the analysis of climate data. Documentation on how to call ICCLIM functions from OpenClimateGIS is found here.
+* Added a new, default, non-melted tabular output format structure. The previous file structure is still available and may be enabled via a new operations argument or a new environment variable. This change occurred to support input formats such as ESRI Shapefile where a melted format unnecessarily increases the output file size. The primary difference between a melted and non-melted output format is that variables (i.e. temperature, county name) in a non-melted format occur as individual columns. This change is potentially backward incompatible.
+* Upgraded Python setup and installation library to use the third-party setuptools library from distutils. Setuptools extends and improves the standard Python installer package and is widely used by the Python community. Setuptools is not part of the standard Python distribution, and it will need to be installed separately. This change is potentially backward incompatible.
+* Upgraded required Fiona version to 1.4.5. There were minor changes to Fiona that may cause issues. Upgrading this dependency is strongly encouraged. This change is potentially backward incompatible.
+* Added the ability to conform (convert) time units (i.e. “days since 2000-1-1”) for request datasets. The calendar (i.e. “gregorian”) may not be changed. This is useful for creating collections of data with the same time units/origins.
+* Changed the default name for the joint CSV-ESRI Shapefile output from “csv+” to “csv-shp”. Note the old “csv+” key will still work. The old “csv+” key was cryptic and needed to change.
+* Added a new command to the setup routine (“test”), which executes a subset of the larger test suite.
+* Added a utility function that processes a shapefile to add a unique identifier. Shapefile unique identifiers are required by OpenClimateGIS when reading geometry data for subsetting.
+
+## Known Issues Fixed in this Release
+
+* Missing documentation for ShpProcess. The ShpProcess object prepares ESRI Shapefiles for use in subsetting by adding a unique identifier and checking for valid geometries (https://github.com/NCPP/ocgis/issues/248). This was fixed by adding a utility function that processes a shapefile circumventing the need to use ShpProcess.
+* Import errors during setup should pass along the original error message. This is important for import errors related to linked libraries where the error message will help with debugging (https://github.com/NCPP/ocgis/issues/295). This was fixed through the transition of setup routines from distutils to setuptools which will automatically signal the user if a dependency is missing.
+
+## Known Issues
+
+* None
+
+## Known Issues Carried Over
+
+* Multipoint geometry unions produce unexpected behavior in ESRI Shapefile and NetCDF outputs. The buffering of multipoint geometries for subsetting is not happening appropriately. The individual points should be buffered before the union. (https://github.com/NCPP/ocgis/issues/303)
+* Queue exception is being masked by the logging engine in an MPI environment with a single thread. (https://github.com/NCPP/ocgis/issues/227)
+* Overloaded values from RequestDataset are not being reflected in inspect output. Inspect output prints file metadata in addition to computed information such as spatiotemporal extent and resolution. (https://github.com/NCPP/ocgis/issues/230)
+* If data input types are different between request datasets (i.e. integer and float), ESRI Shapefile conversion fails. An appropriate exception or casting of data types must be enabled for this to work properly. (https://github.com/NCPP/ocgis/issues/215)
+* NARCCAP 2-d coordinate variables are not subsetted and properly written to NetCDF output. Currently, only row and column coordinate representations are enabled for read/write to NetCDF. (https://github.com/NCPP/ocgis/issues/143)
+* Masked values are included in sample size calculations. Masked values are not used in calculations and should not be counted as part of the sample size for the input value set. (https://github.com/NCPP/ocgis/issues/142)
